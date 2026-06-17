@@ -12,7 +12,7 @@
   :root{
     --grape:#221038;--grape2:#2e1450;--ink:#1a0b2e;
     --cream:#fff7ef;--paper:#fffdfb;
-    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;
+    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;--F:#6e6479;
     --pink:#ff5d8f;--agree:#5fd36b;--mid:#ffd23d;--split:#ff3b6b;
     --chip:#fffdfb;
     font-family:'Nunito',system-ui,sans-serif;
@@ -46,6 +46,7 @@
   .tier[data-t="S"] .label{background:var(--S)}.tier[data-t="A"] .label{background:var(--A)}
   .tier[data-t="B"] .label{background:var(--B)}.tier[data-t="C"] .label{background:var(--C)}
   .tier[data-t="D"] .label{background:var(--D)}
+  .tier[data-t="F"] .label{background:#6e6479;color:#fff}
   .slot{flex:1;display:flex;flex-wrap:wrap;gap:7px;align-content:center;padding:8px;min-height:60px}
 
   .tray{margin-top:2px;border-radius:18px;padding:11px;background:rgba(0,0,0,.22);border:2px dashed rgba(255,255,255,.16)}
@@ -127,7 +128,7 @@
   .sc-board{display:flex;flex-direction:column;gap:5px}
   .sc-row{display:flex;gap:6px;min-height:34px}
   .sc-lbl{flex:0 0 30px;display:grid;place-items:center;border-radius:8px;font-family:'Fredoka';font-weight:700;font-size:16px;color:#2a0f12}
-  .sc-S{background:var(--S)}.sc-A{background:var(--A)}.sc-B{background:var(--B)}.sc-C{background:var(--C)}.sc-D{background:var(--D)}
+  .sc-S{background:var(--S)}.sc-A{background:var(--A)}.sc-B{background:var(--B)}.sc-C{background:var(--C)}.sc-D{background:var(--D)}.sc-F{background:#6e6479;color:#fff}
   .sc-slot{flex:1;display:flex;flex-wrap:wrap;gap:4px;align-content:center;background:rgba(255,255,255,.06);border-radius:8px;padding:4px}
   .sc-chip{display:flex;align-items:center;gap:4px;background:#fffdfb;color:#2a1140;border-radius:7px;padding:3px 7px 3px 5px;font-weight:800;font-size:10px}
   .sc-chip span{font-size:14px}
@@ -329,7 +330,7 @@ async function onReveal() {
     total += d;
     diffs.push({it, myT: state[it[1]], crowdT: ct, d});
   });
-  const heat = Math.min(100, Math.round((total / cat.items.length / 3.1) * 100));
+  const heat = Math.min(100, Math.round((total / cat.items.length / 3.875) * 100));
   const streak = result?.streak || 0;
 
   // Update streak display
@@ -342,8 +343,9 @@ async function onReveal() {
 }
 
 function bxStyle(t) {
-  const map = {S:'--S',A:'--A',B:'--B',C:'--C',D:'--D'};
-  return `style="background:var(${map[t]})"`;
+  const bg = {S:'var(--S)',A:'var(--A)',B:'var(--B)',C:'var(--C)',D:'var(--D)',F:'#6e6479'};
+  const extra = t === 'F' ? ';color:#fff' : '';
+  return `style="background:${bg[t]}${extra}"`;
 }
 
 function showResult(heat, diffs, streak, alreadySubmitted) {

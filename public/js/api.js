@@ -38,8 +38,8 @@ export async function fetchProfile() {
 }
 
 // Shared helpers
-export const TIERS = ['S','A','B','C','D'];
-export const SCORE = {S:5,A:4,B:3,C:2,D:1};
+export const TIERS = ['S','A','B','C','D','F'];
+export const SCORE = {S:6,A:5,B:4,C:3,D:2,F:1};
 
 export const BANDS = [
   {max:8,  e:'🇫🇮', label:'Kansansielu',      col:'#46b6ff',
@@ -65,7 +65,7 @@ export function bandFor(heat) {
 export function cScore(counts) {
   let a = 0, n = 0;
   for (const t of TIERS) { a += SCORE[t] * (counts[t] || 0); n += counts[t] || 0; }
-  return n ? a / n : 3;
+  return n ? a / n : 3.5;
 }
 
 export function cTier(counts) {
@@ -83,10 +83,10 @@ export function std(counts) {
   return n ? Math.sqrt(v / n) : 0;
 }
 
-export function divPct(counts) { return Math.min(100, Math.round(std(counts) / 1.55 * 100)); }
+export function divPct(counts) { return Math.min(100, Math.round(std(counts) / 1.94 * 100)); }
 export function divColor(d) { return d >= 58 ? 'var(--split)' : d >= 36 ? 'var(--mid)' : 'var(--agree)'; }
 export function tierOf(score) {
-  return score >= 4.2 ? 'S' : score >= 3.5 ? 'A' : score >= 2.8 ? 'B' : score >= 2.1 ? 'C' : 'D';
+  return score >= 5.5 ? 'S' : score >= 4.5 ? 'A' : score >= 3.5 ? 'B' : score >= 2.5 ? 'C' : score >= 1.5 ? 'D' : 'F';
 }
 export function pc(counts, t) {
   const n = TIERS.reduce((a, x) => a + (counts[x] || 0), 0);

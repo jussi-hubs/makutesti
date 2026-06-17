@@ -1,5 +1,5 @@
-export const TIERS = ['S','A','B','C','D'];
-export const SCORE = {S:5,A:4,B:3,C:2,D:1};
+export const TIERS = ['S','A','B','C','D','F'];
+export const SCORE = {S:6,A:5,B:4,C:3,D:2,F:1};
 
 export const BANDS = [
   {max:8,  id:'kansansielu', e:'🇫🇮', label:'Kansansielu',       col:'#46b6ff',
@@ -40,7 +40,7 @@ export function prevWeekId(weekId) {
 
 // Synthesize seeded vote counts from base popularity and spread
 export function seedCounts(base, spread = 0.35, votes = 400) {
-  const m = 1 + base * 4;
+  const m = 1 + base * 5;
   const sigma = 0.72 + spread * 1.7;
   const w = {};
   let sum = 0;

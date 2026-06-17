@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Kansan lista — maku.testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --grape:#221038;--grape2:#2e1450;--ink:#1a0b2e;--paper:#fffdfb;--cream:#fff7ef;
+    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;
+    --pink:#ff5d8f;--agree:#5fd36b;--mid:#ffd23d;--split:#ff3b6b;
+    font-family:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:radial-gradient(120% 80% at 50% -10%,#3a1a64 0%,var(--grape) 55%,var(--ink) 100%);
+    color:var(--cream);min-height:100vh;padding:16px 14px 40px;overflow-x:hidden;touch-action:manipulation}
+  .wrap{max-width:520px;margin:0 auto}
+
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+  .brand{font-family:'Fredoka';font-weight:700;font-size:17px;text-decoration:none;color:inherit}
+  .brand .dot{color:var(--pink)}
+  .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;
+    padding:6px 13px;font-weight:800;font-size:12px;letter-spacing:.04em}
+
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px 4px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 auto;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+    color:#e7dcf6;border-radius:12px;padding:8px 12px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap;
+    transition:background .15s,border-color .15s,transform .1s}
+  .cat.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  .cat:active{transform:scale(.96)}
+
+  h1{font-family:'Fredoka';font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.02;margin:6px 0 0}
+  .meta{font-size:13px;color:#b09ad0;font-weight:800;margin:7px 0 16px}
+  .meta b{color:#fff}
+
+  .awards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+  .award{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:15px;padding:11px 12px}
+  .award .lab{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#c3abe6;display:flex;align-items:center;gap:5px}
+  .award .who{display:flex;align-items:center;gap:7px;margin-top:7px}
+  .award .who .e{font-size:22px}
+  .award .who .n{font-family:'Fredoka';font-weight:600;font-size:15px;line-height:1}
+  .award .mtr{font-size:11.5px;font-weight:800;color:#9a86c0;margin-top:5px}
+
+  .sect{font-family:'Fredoka';font-weight:600;font-size:13px;letter-spacing:.05em;text-transform:uppercase;
+    color:#cab6e6;margin:0 2px 9px;display:flex;justify-content:space-between;align-items:baseline}
+  .sect .key{font-family:'Nunito';font-weight:800;font-size:10.5px;letter-spacing:0;text-transform:none;color:#9a86c0;display:flex;gap:9px}
+  .sect .key i{font-style:normal;display:inline-flex;align-items:center;gap:4px}
+  .kdot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .cboard{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+  .crow{display:flex;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.06);min-height:54px}
+  .clab{flex:0 0 46px;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:22px;color:#2a0f12}
+  .cl-S{background:var(--S)}.cl-A{background:var(--A)}.cl-B{background:var(--B)}.cl-C{background:var(--C)}.cl-D{background:var(--D)}
+  .cslot{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:center;padding:7px 8px;min-height:54px}
+  .cempty{color:#7c6aa0;font-weight:800;font-size:12px;align-self:center;padding-left:4px}
+  .cchip{display:flex;align-items:center;gap:6px;background:var(--paper);color:#2a1140;border-radius:11px;
+    padding:5px 9px 5px 7px;font-weight:800;font-size:11px;cursor:pointer;position:relative;
+    box-shadow:0 3px 0 rgba(0,0,0,.22);transition:transform .1s}
+  .cchip:active{transform:translateY(2px)}
+  .cchip .e{font-size:18px}
+  .cchip .d{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+  .cchip.sel{outline:3px solid #fff;outline-offset:1px}
+
+  .detail{margin:-6px 0 18px;display:none}
+  .detail.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .dcard{background:var(--paper);color:var(--ink);border-radius:16px;padding:15px 15px 13px}
+  .dhead{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+  .dhead .e{font-size:26px}
+  .dhead .n{font-family:'Fredoka';font-weight:700;font-size:18px;flex:1}
+  .dtag{font-weight:800;font-size:11px;padding:4px 9px;border-radius:999px;color:#2a0f12}
+  .bars{display:flex;flex-direction:column;gap:6px}
+  .bar{display:flex;align-items:center;gap:9px}
+  .bar .t{width:16px;font-family:'Fredoka';font-weight:700;font-size:13px;color:#6b5b86}
+  .bar .track{flex:1;height:14px;background:#efe6db;border-radius:7px;overflow:hidden}
+  .bar .fill{height:100%;border-radius:7px}
+  .bar .pc{width:34px;text-align:right;font-weight:800;font-size:11px;color:#6b5b86}
+  .f-S{background:var(--S)}.f-A{background:var(--A)}.f-B{background:var(--B)}.f-C{background:var(--C)}.f-D{background:var(--D)}
+
+  .ctas{display:flex;gap:10px;position:sticky;bottom:10px;margin-top:8px}
+  .btn{flex:1;border:0;border-radius:16px;padding:15px;font-family:'Fredoka';font-weight:600;font-size:15.5px;cursor:pointer}
+  .btn.solid{background:linear-gradient(180deg,#ffe27a,var(--B));color:#2a0f12;box-shadow:0 5px 0 #c79400}
+  .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18)}
+  .btn:active{transform:translateY(3px)}
+
+  .shareScrim{position:fixed;inset:0;background:rgba(10,2,22,.82);display:none;z-index:110;
+    padding:18px;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow-y:auto}
+  .shareScrim.show{display:flex}
+  .sharecard{width:330px;border-radius:22px;padding:18px 16px 14px;color:#fff;
+    background:radial-gradient(120% 80% at 50% -10%,#3a1a64,#221038 70%,#1a0b2e);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .sc-brand{font-family:'Fredoka';font-weight:700;font-size:14px}.sc-brand i{color:var(--pink);font-style:normal}
+  .sc-pill{font-weight:800;font-size:10.5px;color:#b09ad0}
+  .sc-title{font-family:'Fredoka';font-weight:700;font-size:20px;margin:6px 0 3px;line-height:1.05}
+  .sc-meta{font-size:11px;color:#b09ad0;font-weight:800;margin-bottom:11px}
+  .sc-board{display:flex;flex-direction:column;gap:5px}
+  .sc-row{display:flex;gap:6px;min-height:30px}
+  .sc-lbl{flex:0 0 28px;display:grid;place-items:center;border-radius:7px;font-family:'Fredoka';font-weight:700;font-size:14px;color:#2a0f12}
+  .sc-slot{flex:1;display:flex;flex-wrap:wrap;gap:4px;align-content:center;background:rgba(255,255,255,.06);border-radius:7px;padding:4px}
+  .sc-chip{display:flex;align-items:center;gap:4px;background:#fffdfb;color:#2a1140;border-radius:6px;padding:3px 6px 3px 5px;font-weight:800;font-size:9.5px}
+  .sc-chip span{font-size:13px}
+  .sc-foot{text-align:center;margin-top:11px;font-weight:800;font-size:11px;color:#9a86c0}
+  .share-actions{display:flex;gap:10px;width:330px}.share-actions .btn{flex:1}
+  #shareToast{color:#fff;font-weight:800;font-size:12.5px;height:16px}
+  .loading{text-align:center;padding:40px 0;color:#b09ad0;font-weight:800}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/">maku<span class="dot">.</span>testi</a>
+    <div class="pill">📊 Kansan lista</div>
+  </div>
+  <div class="cats" id="cats"></div>
+  <div id="mainArea"><div class="loading">Ladataan…</div></div>
+  <div class="ctas">
+    <button class="btn ghost" id="playBtn">Tee oma listasi 🎯</button>
+    <button class="btn solid" id="shareBtn">Jaa kansan lista 📸</button>
+  </div>
+</div>
+
+<div class="shareScrim" id="shareWrap">
+  <div id="cardHolder"></div>
+  <div class="share-actions">
+    <button class="btn ghost" id="closeShare">Sulje</button>
+    <button class="btn solid" id="saveImg">Tallenna kuva 📸</button>
+  </div>
+  <div id="shareToast"></div>
+</div>
+
+<script type="module">
+import { fetchLists, fetchAggregate, TIERS, SCORE, divPct, divColor, tierOf, cScore, pc } from '/js/api.js';
+
+const params = new URLSearchParams(location.search);
+let allLists = [];
+let currentListId = params.get('listId');
+let currentAggregate = null;
+let currentMeta = null;
+let sel = -1;
+let analysisCache = null;
+
+async function init() {
+  const { lists } = await fetchLists();
+  allLists = lists;
+  if (!currentListId) {
+    const active = lists.find(l => l.isActive) || lists[0];
+    currentListId = active.id;
+  }
+  renderCats();
+  await loadAndRender(currentListId);
+}
+
+function renderCats() {
+  document.getElementById('cats').innerHTML = allLists.map(l =>
+    `<button class="cat ${l.id === currentListId ? 'on' : ''}" data-id="${l.id}">${l.emoji} ${l.title}</button>`
+  ).join('');
+  document.getElementById('cats').querySelectorAll('.cat').forEach(b => {
+    b.onclick = async () => {
+      currentListId = b.dataset.id;
+      sel = -1;
+      renderCats();
+      await loadAndRender(currentListId);
+      b.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'});
+    };
+  });
+}
+
+async function loadAndRender(listId) {
+  document.getElementById('mainArea').innerHTML = '<div class="loading">Ladataan…</div>';
+  currentMeta = allLists.find(l => l.id === listId);
+  try {
+    currentAggregate = await fetchAggregate(listId);
+  } catch(_) {
+    document.getElementById('mainArea').innerHTML = '<div class="loading">Jokin meni pieleen. Yritä uudestaan.</div>';
+    return;
+  }
+  analysisCache = analyze(currentAggregate, currentMeta);
+  render();
+}
+
+function analyze(agg, meta) {
+  // agg.items = [{emoji, name}] in display order, from aggregate endpoint
+  const itemDefs = agg.items || Object.keys(agg.per_item || {}).map(name => ({emoji: '', name}));
+  return itemDefs.map(({emoji, name}, i) => {
+    const counts = agg.per_item?.[name] || {S:0,A:0,B:0,C:0,D:0};
+    const mu = cScore(counts);
+    const d = divPct(counts);
+    return {i, e: emoji, name, counts, mu, tier: tierOf(mu), div: d};
+  });
+}
+
+function render() {
+  const agg = currentAggregate;
+  const meta = currentMeta;
+  const A = analysisCache;
+  if (!A || !A.length) {
+    document.getElementById('mainArea').innerHTML = '<div class="loading">Ei dataa vielä. Ole ekojen joukossa 🚀</div>';
+    return;
+  }
+
+  const n = agg.total_n || 0;
+  const byMean = [...A].sort((a,b) => b.mu - a.mu);
+  const byDiv = [...A].sort((a,b) => b.div - a.div);
+  const top = byMean[0], bot = byMean[byMean.length-1], split = byDiv[0], agree = byDiv[byDiv.length-1];
+
+  const awardCard = (lab, ico, item, mtr) =>
+    `<div class="award"><div class="lab">${ico} ${lab}</div>
+      <div class="who"><span class="e">${item.e || '⬜'}</span><span class="n">${item.name}</span></div>
+      <div class="mtr">${mtr}</div></div>`;
+
+  const boardRows = TIERS.map(t => {
+    const here = A.filter(x => x.tier === t).sort((a,b) => b.mu - a.mu);
+    const chips = here.length
+      ? here.map(x => `<div class="cchip ${x.i === sel ? 'sel' : ''}" data-i="${x.i}">
+          ${x.e ? `<span class="e">${x.e}</span>` : ''}${x.name}
+          <span class="d" style="background:${divColor(x.div)}"></span></div>`).join('')
+      : `<span class="cempty">—</span>`;
+    return `<div class="crow"><div class="clab cl-${t}">${t}</div><div class="cslot">${chips}</div></div>`;
+  }).join('');
+
+  document.getElementById('mainArea').innerHTML = `
+    <h1>${meta.title} ${meta.emoji || ''}</h1>
+    <div class="meta"><b>${n > 0 ? n.toLocaleString('fi-FI') : 'Siemennetty'}</b> ${n > 0 ? 'ihmistä on rankannut tämän' : 'data — oikeat äänet kasvavat päälle'}</div>
+    <div class="awards" id="awards">
+      ${awardCard('Kansansuosikki','🏆', top, `${pc(top.counts,'S')} % laittoi S-riviin`)}
+      ${awardCard('Inhokki','💀', bot, `${pc(bot.counts,'D')} % laittoi D-riviin`)}
+      ${awardCard('Kiistellyin','⚔️', split, `kiistanalaisuus ${split.div} %`)}
+      ${awardCard('Yksimielisin','🤝', agree, `${Math.max(...TIERS.map(t => pc(agree.counts,t)))} % samalle riville`)}
+    </div>
+    <div class="sect">Näin Suomi rankkasi
+      <span class="key">
+        <i><span class="kdot" style="background:var(--agree)"></span>yksimielinen</i>
+        <i><span class="kdot" style="background:var(--split)"></span>kiistelty</i>
+      </span>
+    </div>
+    <div class="cboard" id="cboard">${boardRows}</div>
+    <div class="detail" id="detail"></div>`;
+
+  document.getElementById('cboard').querySelectorAll('.cchip').forEach(ch => {
+    ch.onclick = () => {
+      const i = +ch.dataset.i;
+      sel = sel === i ? -1 : i;
+      render();
+    };
+  });
+  renderDetail(A);
+}
+
+function renderDetail(A) {
+  const d = document.getElementById('detail');
+  if (!d) return;
+  if (sel < 0) { d.classList.remove('show'); d.innerHTML = ''; return; }
+  const x = A.find(a => a.i === sel);
+  if (!x) { d.classList.remove('show'); return; }
+  const label = x.div >= 58 ? 'repii kansan kahtia' : x.div >= 36 ? 'jakaa mielipiteitä' : 'lähes yksimielinen';
+  const bars = TIERS.map(t => {
+    const p = pc(x.counts, t);
+    return `<div class="bar"><span class="t">${t}</span>
+      <div class="track"><div class="fill f-${t}" style="width:${p}%"></div></div>
+      <span class="pc">${p} %</span></div>`;
+  }).join('');
+  d.innerHTML = `<div class="dcard">
+    <div class="dhead">${x.e ? `<span class="e">${x.e}</span>` : ''}<span class="n">${x.name}</span>
+      <span class="dtag" style="background:${divColor(x.div)}">${label}</span></div>
+    <div class="bars">${bars}</div></div>`;
+  d.classList.add('show');
+}
+
+document.getElementById('playBtn').onclick = () => {
+  location.href = `/pelaa.html?listId=${currentListId}`;
+};
+
+document.getElementById('shareBtn').onclick = () => {
+  if (!currentAggregate || !analysisCache) return;
+  document.getElementById('cardHolder').innerHTML = shareCardHTML();
+  document.getElementById('shareWrap').classList.add('show');
+};
+
+function shareCardHTML() {
+  const A = analysisCache;
+  const n = currentAggregate.total_n || 0;
+  const rows = TIERS.map(t => {
+    const here = A.filter(x => x.tier === t).sort((a,b) => b.mu - a.mu);
+    const chips = here.map(x => `<div class="sc-chip">${x.e ? `<span>${x.e}</span>` : ''}${x.name}</div>`).join('')
+      || '<span style="color:#7c6aa0;font-size:9px;padding:0 4px">—</span>';
+    return `<div class="sc-row"><div class="sc-lbl cl-${t}">${t}</div><div class="sc-slot">${chips}</div></div>`;
+  }).join('');
+  return `<div id="sharecard" class="sharecard">
+    <div class="sc-top"><span class="sc-brand">maku<i>.</i>testi</span><span class="sc-pill">📊 Kansan lista</span></div>
+    <div class="sc-title">${currentMeta.title} ${currentMeta.emoji || ''}</div>
+    <div class="sc-meta">Näin ${n > 0 ? n.toLocaleString('fi-FI') + ' suomalaista rankkasi' : 'siemennetty data näyttää'}</div>
+    <div class="sc-board">${rows}</div>
+    <div class="sc-foot">eri mieltä? tee oma listasi · maku.testi</div>
+  </div>`;
+}
+
+function shareToast(m) {
+  const t = document.getElementById('shareToast');
+  t.textContent = m;
+  setTimeout(() => { if (t.textContent === m) t.textContent = ''; }, 2200);
+}
+
+document.getElementById('closeShare').onclick = () => document.getElementById('shareWrap').classList.remove('show');
+document.getElementById('saveImg').onclick = async () => {
+  const el = document.getElementById('sharecard');
+  if (!el || typeof html2canvas === 'undefined') { shareToast('Ota kuvakaappaus kortista 📸'); return; }
+  shareToast('Tehdään kuvaa…');
+  try {
+    const canvas = await html2canvas(el, {backgroundColor: null, scale: 2, useCORS: true});
+    canvas.toBlob(async blob => {
+      if (!blob) { shareToast('Ota kuvakaappaus kortista 📸'); return; }
+      const file = new File([blob], 'kansan-lista.png', {type: 'image/png'});
+      if (navigator.canShare && navigator.canShare({files: [file]})) {
+        try { await navigator.share({files: [file]}); shareToast(''); return; } catch(_) {}
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'kansan-lista.png'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      shareToast('Kuva tallennettu ✓');
+    }, 'image/png');
+  } catch(_) { shareToast('Ota kuvakaappaus kortista 📸'); }
+};
+
+init().catch(() => {
+  document.getElementById('mainArea').innerHTML = '<div class="loading">Jokin meni pieleen listan lataamisessa. Yritä uudestaan.</div>';
+});
+</script>

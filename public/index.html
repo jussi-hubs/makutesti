@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>maku.testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --grape:#221038;--grape2:#2e1450;--ink:#1a0b2e;--paper:#fffdfb;--cream:#fff7ef;
+    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;
+    --pink:#ff5d8f;--agree:#5fd36b;--mid:#ffd23d;--split:#ff3b6b;
+    font-family:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:radial-gradient(120% 70% at 50% -8%,#3a1a64 0%,var(--grape) 52%,var(--ink) 100%);
+    color:var(--cream);min-height:100vh;padding:16px 0 96px;overflow-x:hidden;touch-action:manipulation}
+  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+  .brand{font-family:'Fredoka';font-weight:700;font-size:20px}
+  .brand .dot{color:var(--pink)}
+  .streak{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px}
+  .streak.cold{opacity:.45}
+
+  /* hero */
+  .hero{border-radius:22px;padding:20px 18px;margin-bottom:24px;position:relative;overflow:hidden;
+    background:linear-gradient(155deg,#43205f,#23123c);border:1.5px solid rgba(255,255,255,.1)}
+  .hero .stripe{position:absolute;top:0;left:0;right:0;height:6px;display:flex}
+  .hero .stripe i{flex:1}
+  .hero .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:6px 0 8px}
+  .hero h1{font-family:'Fredoka';font-weight:700;font-size:clamp(28px,8vw,38px);line-height:1;margin:0}
+  .hero .sub{font-size:13.5px;color:#d9c9ef;font-weight:700;margin:9px 0 4px}
+  .hero .stat{font-size:12.5px;color:#b09ad0;font-weight:800;margin-bottom:16px}
+  .hero .stat b{color:#fff}
+  .play{width:100%;border:0;border-radius:15px;padding:15px;font-family:'Fredoka';font-weight:700;font-size:18px;color:#2a0f12;
+    background:linear-gradient(180deg,#ffe27a,var(--B));box-shadow:0 5px 0 #c79400;cursor:pointer}
+  .play:active{transform:translateY(3px);box-shadow:0 2px 0 #c79400}
+
+  /* rails */
+  .rail{margin-bottom:22px}
+  .rail h2{font-family:'Fredoka';font-weight:600;font-size:16px;margin:0 0 11px;display:flex;align-items:center;gap:7px}
+  .scroller{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 6px;margin:0 -14px;scrollbar-width:none}
+  .scroller::-webkit-scrollbar{display:none}
+  .card{flex:0 0 148px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:16px;
+    padding:13px;cursor:pointer;transition:transform .1s,border-color .15s}
+  .card:active{transform:scale(.97)}
+  .card .emo{font-size:30px;line-height:1}
+  .card .ttl{font-family:'Fredoka';font-weight:600;font-size:14.5px;margin:9px 0 3px;line-height:1.1}
+  .card .meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#b09ad0;font-weight:800}
+  .mdot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+
+  /* selaa */
+  .themes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+  .theme{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cbb6ef;border-radius:10px;
+    padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer}
+  .theme.on{background:var(--pink);border-color:var(--pink);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .gridcard{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:16px;
+    padding:13px;cursor:pointer;transition:transform .1s}
+  .gridcard:active{transform:scale(.97)}
+  .gridcard.active-list{border-color:var(--pink)}
+  .gridcard .emo{font-size:28px;line-height:1}
+  .gridcard .ttl{font-family:'Fredoka';font-weight:600;font-size:14px;margin:8px 0 3px;line-height:1.1}
+  .gridcard .sub{font-size:11.5px;color:#b09ad0;font-weight:800}
+  .active-badge{display:inline-block;background:var(--pink);color:#fff;font-size:10px;font-weight:800;
+    border-radius:6px;padding:2px 6px;margin-bottom:4px;letter-spacing:.04em}
+
+  /* minä */
+  .minihdr{display:flex;gap:10px;margin-bottom:14px}
+  .tile{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px;text-align:center}
+  .tile .n{font-family:'Fredoka';font-weight:700;font-size:26px}
+  .tile .l{font-size:11px;color:#b09ad0;font-weight:800;margin-top:2px}
+  .sect{font-family:'Fredoka';font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#cab6e6;margin:22px 2px 11px}
+  .listrow{display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+    border-radius:13px;padding:12px 13px;margin-bottom:8px;cursor:pointer}
+  .listrow .e{font-size:22px}.listrow .t{flex:1;font-weight:800;font-size:14px}
+  .listrow .go{color:#cbb6ef;font-weight:900}
+
+  /* panel */
+  .panel{display:none}.panel.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* bottom nav */
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(26,11,46,.92);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-around;
+    padding:9px 6px calc(9px + env(safe-area-inset-bottom))}
+  .nav button{background:none;border:0;color:#8c7aa8;font-weight:800;font-size:10.5px;display:flex;flex-direction:column;
+    align-items:center;gap:3px;cursor:pointer;padding:4px 12px;border-radius:10px}
+  .nav button .ic{font-size:21px;line-height:1}
+  .nav button.on{color:#fff}
+  .nav button.on .ic{filter:drop-shadow(0 0 8px rgba(255,93,143,.7))}
+
+  .loading{color:#b09ad0;font-weight:800;padding:20px 2px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">maku<span class="dot">.</span>testi</div>
+    <div class="streak cold" id="streak">🔥 <span id="streakn">0</span> vk</div>
+  </div>
+
+  <!-- KOTI -->
+  <div class="panel on" id="p-koti">
+    <div id="heroArea"><div class="loading">Ladataan…</div></div>
+    <div class="rail"><h2>🔥 Kiistellyimmät juuri nyt</h2><div class="scroller" id="railHot"></div></div>
+    <div class="rail"><h2>📈 Eniten pelatut</h2><div class="scroller" id="railTop"></div></div>
+  </div>
+
+  <!-- SELAA -->
+  <div class="panel" id="p-selaa">
+    <div class="themes" id="themes"></div>
+    <div class="grid" id="browseGrid"></div>
+  </div>
+
+  <!-- MINÄ -->
+  <div class="panel" id="p-mina">
+    <div class="minihdr">
+      <div class="tile"><div class="n" id="minaStreak">0</div><div class="l">putki (vk)</div></div>
+      <div class="tile"><div class="n" id="minaPlayed">0</div><div class="l">pelattua</div></div>
+    </div>
+    <div class="sect">Viimeksi pelatut</div>
+    <div id="minaHistory"><div class="loading">Ladataan…</div></div>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="on" data-p="koti"><span class="ic">🏠</span>Koti</button>
+  <button data-p="selaa"><span class="ic">🔍</span>Selaa</button>
+  <button data-p="mina"><span class="ic">👤</span>Minä</button>
+</div>
+
+<script type="module">
+import { fetchActiveList, fetchLists, fetchProfile, divPct, divColor } from '/js/api.js';
+
+const THEMES_LIST = ['Kaikki','Ruoka','Some','Koulu','Arki','Musa'];
+// Map list id to theme category for filter
+const THEME_MAP = {
+  karkit:'Ruoka',pika:'Ruoka',energia:'Ruoka',kahvi:'Ruoka',
+  some:'Some',emojit:'Some',
+  aineet:'Koulu',
+  kaupat:'Arki',talvi:'Arki',evaat:'Arki',juhannus:'Arki',
+  festarit:'Musa',
+};
+
+let allLists = [];
+let activeListId = null;
+let currentTheme = 'Kaikki';
+
+function dotColor(div) { return divColor(div); }
+
+function listCard(l) {
+  return `<div class="card" onclick="location.href='/pelaa.html?listId=${l.id}'">
+    <div class="emo">${l.emoji}</div>
+    <div class="ttl">${l.title}</div>
+    <div class="meta"><span class="mdot" style="background:${dotColor(50)}"></span>${l.itemCount} kohdetta</div>
+  </div>`;
+}
+
+async function init() {
+  const [activeData, listsData] = await Promise.all([fetchActiveList(), fetchLists()]);
+  allLists = listsData.lists;
+  activeListId = activeData.id;
+
+  // Hero
+  document.getElementById('heroArea').innerHTML = `
+    <div class="hero">
+      <div class="stripe">
+        <i style="background:var(--S)"></i><i style="background:var(--A)"></i>
+        <i style="background:var(--B)"></i><i style="background:var(--C)"></i>
+        <i style="background:var(--D)"></i>
+      </div>
+      <div class="eyebrow">Tämän viikon virallinen</div>
+      <h1>${activeData.title} ${activeData.emoji || ''}</h1>
+      <div class="sub">${activeData.sub || ''}</div>
+      <div class="stat">Uusi lista joka viikko</div>
+      <button class="play" onclick="location.href='/pelaa.html?listId=${activeData.id}'">Pelaa nyt →</button>
+    </div>`;
+
+  // Rails — sort by seeded divisiveness and item count as proxy
+  const shuffled = [...allLists].filter(l => l.id !== activeListId);
+  // Use itemCount as rough proxy for "hot" (all seeded, no real div data here)
+  document.getElementById('railHot').innerHTML = shuffled.slice(0,7).map(listCard).join('');
+  document.getElementById('railTop').innerHTML = [...shuffled].reverse().slice(0,7).map(listCard).join('');
+
+  renderThemes();
+  renderBrowse();
+
+  // Streak
+  try {
+    const p = await fetchProfile();
+    if (p.streak > 0) {
+      document.getElementById('streakn').textContent = p.streak;
+      document.getElementById('streak').classList.remove('cold');
+    }
+  } catch(_) {}
+}
+
+function renderThemes() {
+  document.getElementById('themes').innerHTML = THEMES_LIST.map(t =>
+    `<button class="theme ${t === currentTheme ? 'on' : ''}" data-t="${t}">${t}</button>`
+  ).join('');
+  document.getElementById('themes').querySelectorAll('.theme').forEach(b => {
+    b.onclick = () => { currentTheme = b.dataset.t; renderThemes(); renderBrowse(); };
+  });
+}
+
+function renderBrowse() {
+  const filtered = allLists.filter(l =>
+    currentTheme === 'Kaikki' || THEME_MAP[l.id] === currentTheme
+  );
+  document.getElementById('browseGrid').innerHTML = filtered.map(l => `
+    <div class="gridcard ${l.id === activeListId ? 'active-list' : ''}" onclick="location.href='/pelaa.html?listId=${l.id}'">
+      ${l.id === activeListId ? '<div class="active-badge">Tällä viikolla</div>' : ''}
+      <div class="emo">${l.emoji}</div>
+      <div class="ttl">${l.title}</div>
+      <div class="sub">${l.itemCount} kohdetta</div>
+    </div>`
+  ).join('') || '<div style="grid-column:1/3;color:#8c7aa8;font-weight:800;padding:14px 2px">Ei listoja tässä kategoriassa.</div>';
+}
+
+// Profile tab
+async function loadProfile() {
+  try {
+    const p = await fetchProfile();
+    document.getElementById('minaStreak').textContent = p.streak || 0;
+    const played = (p.played || []);
+    document.getElementById('minaPlayed').textContent = played.length;
+    if (played.length === 0) {
+      document.getElementById('minaHistory').innerHTML = '<div class="loading">Et ole vielä pelannut yhtäkään listaa.</div>';
+      return;
+    }
+    const playedIds = played.map(k => k.split(':')[0]);
+    const rows = playedIds.slice(-10).reverse().map(id => {
+      const l = allLists.find(x => x.id === id);
+      if (!l) return '';
+      return `<div class="listrow" onclick="location.href='/pelaa.html?listId=${l.id}'">
+        <span class="e">${l.emoji}</span><span class="t">${l.title}</span><span class="go">›</span></div>`;
+    }).join('');
+    document.getElementById('minaHistory').innerHTML = rows || '<div class="loading">Ei historiaa.</div>';
+  } catch(_) {
+    document.getElementById('minaHistory').innerHTML = '<div class="loading">Ei voitu ladata tietoja.</div>';
+  }
+}
+
+// Nav
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.nav button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.getElementById('p-' + b.dataset.p).classList.add('on');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+  if (b.dataset.p === 'mina') loadProfile();
+});
+
+init().catch(() => {
+  document.getElementById('heroArea').innerHTML = '<div class="loading">Jokin meni pieleen. Yritä uudestaan.</div>';
+});
+</script>

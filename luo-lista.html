@@ -1,0 +1,493 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Luo oma lista — maku.testi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --grape:#221038;--grape2:#2e1450;--ink:#1a0b2e;--paper:#fffdfb;--cream:#fff7ef;
+    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;--F:#6e6479;
+    --pink:#ff5d8f;
+    font-family:'Nunito',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{background:radial-gradient(120% 80% at 50% -10%,#3a1a64 0%,var(--grape) 55%,var(--ink) 100%);
+    color:var(--cream);min-height:100vh;padding:16px 14px 40px;overflow-x:hidden;touch-action:manipulation}
+  .wrap{max-width:520px;margin:0 auto}
+
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .brand{font-family:'Fredoka';font-weight:700;font-size:17px}.brand .dot{color:var(--pink)}
+  .pill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 13px;font-weight:800;font-size:12px}
+
+  /* stepper */
+  .steps{display:flex;gap:6px;margin-bottom:18px}
+  .step{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+  .step.on{background:var(--pink)}
+  .step.done{background:#7d5fb0}
+
+  .screen{display:none}.screen.on{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:2px 0 6px}
+  h1{font-family:'Fredoka';font-weight:700;font-size:clamp(25px,7vw,33px);line-height:1.04;margin:0 0 8px}
+  .lede{font-size:14px;color:#d9c9ef;font-weight:600;margin:0 0 16px;max-width:38ch}
+
+  .field{width:100%;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;
+    border-radius:14px;padding:15px;font-size:17px;font-weight:700;font-family:'Nunito';outline:none}
+  .field:focus{border-color:var(--pink)}
+  .field::placeholder{color:#9885b8}
+  .examples{display:flex;flex-wrap:wrap;gap:7px;margin:13px 0 4px}
+  .ex{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cbb6ef;border-radius:10px;
+    padding:7px 11px;font-weight:800;font-size:12.5px;cursor:pointer}
+  .ex:active{transform:scale(.96)}
+  .warn{color:#ffb3c4;font-weight:800;font-size:12.5px;margin-top:10px;min-height:16px}
+
+  .saved{margin-top:26px}
+  .saved h3{font-family:'Fredoka';font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#cab6e6;margin:0 0 10px}
+  .scard{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+    border-radius:13px;padding:11px 13px;margin-bottom:8px;cursor:pointer}
+  .scard .t{font-weight:800;flex:1;font-size:14px}
+  .scard .go{color:#cbb6ef;font-weight:900}
+
+  /* add items */
+  .additem{display:flex;gap:8px;margin-bottom:10px}
+  .emojibtn{flex:0 0 52px;border:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+    border-radius:13px;font-size:22px;cursor:pointer;color:#fff}
+  .additem .field{flex:1;padding:13px}
+  .addbtn{flex:0 0 auto;border:0;border-radius:13px;padding:0 16px;font-family:'Fredoka';font-weight:600;font-size:15px;
+    background:var(--pink);color:#fff;cursor:pointer}
+  .addbtn:disabled{opacity:.45}
+  .palette{display:none;flex-wrap:wrap;gap:4px;background:rgba(0,0,0,.25);border-radius:13px;padding:9px;margin-bottom:10px}
+  .palette.show{display:flex}
+  .pe{width:38px;height:38px;border:0;border-radius:9px;background:rgba(255,255,255,.06);font-size:20px;cursor:pointer}
+  .pe.none{font-size:11px;font-weight:800;color:#cbb6ef}
+  .pe:active{transform:scale(.9)}
+  .itemlist{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .ichip{display:flex;align-items:center;gap:7px;background:var(--paper);color:#2a1140;border-radius:12px;
+    padding:7px 9px 7px 8px;font-weight:800;font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+  .ichip .e{font-size:18px}
+  .ichip .badge{width:20px;height:20px;border-radius:6px;background:#e7d9ff;display:grid;place-items:center;font-size:11px;color:#5a2d8a}
+  .ichip .x{margin-left:2px;color:#b3a0c8;font-weight:900;cursor:pointer;font-size:15px;line-height:1}
+  .count{font-size:12.5px;color:#b09ad0;font-weight:800;margin-top:12px}
+
+  /* tier board (shared) */
+  .board{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .tier{display:flex;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.07);min-height:54px;transition:border-color .15s,background .15s}
+  .tier.over{border-color:#fff;background:rgba(255,255,255,.14)}
+  .tlabel{flex:0 0 48px;display:grid;place-items:center;font-family:'Fredoka';font-weight:700;font-size:23px;color:#2a0f12}
+  .tb-S .tlabel{background:var(--S)}.tb-A .tlabel{background:var(--A)}.tb-B .tlabel{background:var(--B)}
+  .tb-C .tlabel{background:var(--C)}.tb-D .tlabel{background:var(--D)}.tb-F .tlabel{background:var(--F);color:#fff}
+  .slot{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-content:center;padding:7px;min-height:54px}
+  .tray{border-radius:16px;padding:10px;background:rgba(0,0,0,.22);border:2px dashed rgba(255,255,255,.16);margin-bottom:6px}
+  .tray h4{font-family:'Fredoka';font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#cab6e6;margin:0 4px 8px;display:flex;justify-content:space-between}
+  .tray .slot{padding:0;min-height:48px}
+  .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:58px;border-radius:13px;
+    background:var(--paper);color:#2a1140;font-weight:800;font-size:9.5px;text-align:center;line-height:1.03;gap:1px;
+    box-shadow:0 4px 0 rgba(0,0,0,.26),0 6px 11px rgba(0,0,0,.28);cursor:grab;user-select:none;touch-action:none;padding:4px 3px;
+    transition:transform .14s cubic-bezier(.34,1.56,.64,1)}
+  .chip .e{font-size:21px;line-height:1}
+  .chip .badge{width:22px;height:22px;border-radius:6px;background:#e7d9ff;display:grid;place-items:center;font-size:12px;color:#5a2d8a}
+  .chip.dragging{opacity:.18}
+  .chip.placed{animation:plop .26s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes plop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .ghost{position:fixed;z-index:120;pointer-events:none;margin:0;transform:scale(1.16) rotate(-6deg);box-shadow:0 14px 0 rgba(0,0,0,.25),0 22px 34px rgba(0,0,0,.5)}
+
+  /* nav buttons */
+  .nav{display:flex;gap:10px;position:sticky;bottom:10px;margin-top:8px}
+  .btn{flex:1;border:0;border-radius:16px;padding:15px;font-family:'Fredoka';font-weight:600;font-size:16px;cursor:pointer}
+  .btn.solid{background:linear-gradient(180deg,#ffe27a,var(--B));color:#2a0f12;box-shadow:0 5px 0 #c79400}
+  .btn.pinkbtn{background:var(--pink);color:#fff;box-shadow:0 5px 0 #c43368}
+  .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18)}
+  .btn:disabled{filter:grayscale(.6) brightness(.85);cursor:not-allowed}
+  .btn:active:not(:disabled){transform:translateY(3px)}
+  .flexg{flex:0 0 auto;padding-left:18px;padding-right:18px}
+
+  /* done screen */
+  .donecard{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:18px;padding:18px;margin-bottom:14px}
+  .donecard .big{font-family:'Fredoka';font-weight:700;font-size:22px;margin:0 0 4px}
+  .linkrow{display:flex;gap:8px;margin-top:14px}
+  .linkrow input{flex:1;border:2px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#cbb6ef;border-radius:11px;padding:11px;font-weight:700;font-size:12.5px;font-family:'Nunito'}
+  .copybtn{border:0;border-radius:11px;background:var(--pink);color:#fff;font-weight:800;padding:0 15px;cursor:pointer}
+  .note{font-size:12.5px;color:#b09ad0;font-weight:700;line-height:1.45;margin-top:14px;background:rgba(255,255,255,.04);border-radius:12px;padding:12px}
+  .note b{color:#e7dcf6}
+
+  /* result */
+  .scrim{position:fixed;inset:0;background:rgba(10,2,22,.74);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;z-index:100}
+  .scrim.show{display:flex}
+  .sheet{background:var(--paper);color:var(--ink);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:22px 20px 26px;
+    box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(100%);animation:rise .4s cubic-bezier(.2,.9,.25,1) forwards;max-height:94vh;overflow-y:auto}
+  @keyframes rise{to{transform:translateY(0)}}
+  .rcard{border-radius:20px;padding:20px 16px;color:#fff;text-align:center;background:linear-gradient(160deg,#46b6ff33,#221038 80%)}
+  .rcard .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.85}
+  .rbig{font-family:'Fredoka';font-weight:700;font-size:60px;line-height:.95;margin:8px 0 2px}
+  .rbig small{font-size:26px;opacity:.85}
+  .rcap{font-weight:800;font-size:14px;opacity:.92}
+  .rverdict{font-family:'Fredoka';font-weight:600;font-size:16px;margin-top:14px;color:var(--ink)}
+  .diffs{margin-top:6px}
+  .drow{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #eee4d9}
+  .drow .e{font-size:20px}.drow .n{font-weight:800;font-size:13px;flex:1}
+  .bx{font-family:'Fredoka';font-weight:700;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;color:#2a0f12}
+  .bx.bf{color:#fff}
+  .cap{font-size:9px;color:#9a8ab0;font-weight:800;text-align:center;width:26px}
+  .arr{color:#b0a0c4;font-weight:900;font-size:11px}
+
+  /* share */
+  .shareScrim{position:fixed;inset:0;background:rgba(10,2,22,.82);display:none;z-index:130;padding:18px;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow-y:auto}
+  .shareScrim.show{display:flex}
+  .sharecard{width:330px;border-radius:22px;padding:18px 16px 14px;color:#fff;background:radial-gradient(120% 80% at 50% -10%,#3a1a64,#221038 70%,#1a0b2e);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .sc-top{display:flex;justify-content:space-between;align-items:center}
+  .sc-brand{font-family:'Fredoka';font-weight:700;font-size:14px}.sc-brand i{color:var(--pink);font-style:normal}
+  .sc-pill{font-weight:800;font-size:10.5px;color:#b09ad0}
+  .sc-title{font-family:'Fredoka';font-weight:700;font-size:22px;margin:9px 0 3px;line-height:1.05}
+  .sc-sub{font-size:12px;color:#d9c9ef;font-weight:700;margin-bottom:13px}
+  .sc-items{display:flex;flex-wrap:wrap;gap:6px}
+  .sc-it{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.08);border-radius:9px;padding:5px 9px;font-weight:800;font-size:11px}
+  .sc-it span{font-size:15px}
+  .sc-foot{text-align:center;margin-top:14px;font-weight:800;font-size:11px;color:#9a86c0}
+  .share-actions{display:flex;gap:10px;width:330px}.share-actions .btn{flex:1}
+  #shareToast{color:#fff;font-weight:800;font-size:12.5px;height:16px}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="top"><div class="brand">maku<span class="dot">.</span>testi</div><div class="pill">✏️ Luo lista</div></div>
+  <div class="steps">
+    <div class="step on" data-s="0"></div><div class="step" data-s="1"></div>
+    <div class="step" data-s="2"></div><div class="step" data-s="3"></div>
+  </div>
+
+  <!-- 1: name -->
+  <div class="screen on" id="s0">
+    <div class="eyebrow">Vaihe 1 / 4</div>
+    <h1>Minkä listan teet?</h1>
+    <p class="lede">Anna aihe, jonka kaverisi haluaisivat rankata. Mitä kiistanalaisempi, sitä parempi.</p>
+    <input class="field" id="titleInput" placeholder="esim. Parhaat suomiräpparit" maxlength="48">
+    <div class="examples" id="examples"></div>
+    <div class="warn" id="titleWarn"></div>
+    <div class="saved" id="savedWrap" style="display:none">
+      <h3>Viimeksi tekemäsi</h3>
+      <div id="savedList"></div>
+    </div>
+    <div class="nav"><button class="btn solid" id="toItems" disabled>Jatka kohteisiin →</button></div>
+  </div>
+
+  <!-- 2: items -->
+  <div class="screen" id="s1">
+    <div class="eyebrow">Vaihe 2 / 4</div>
+    <h1 id="s1title">Lisää kohteet</h1>
+    <p class="lede">Vähintään 4, korkeintaan 12. Emoji on vapaaehtoinen — anna kohteelle naama.</p>
+    <div class="additem">
+      <button class="emojibtn" id="emojiBtn">😀</button>
+      <input class="field" id="itemInput" placeholder="Lisää kohde…" maxlength="22">
+      <button class="addbtn" id="addBtn" disabled>Lisää</button>
+    </div>
+    <div class="palette" id="palette"></div>
+    <div class="itemlist" id="itemList"></div>
+    <div class="count" id="itemCount">0 / 12 kohdetta</div>
+    <div class="warn" id="itemWarn"></div>
+    <div class="nav">
+      <button class="btn ghost flexg" id="backItems">←</button>
+      <button class="btn solid" id="toRank" disabled>Aseta järjestys →</button>
+    </div>
+  </div>
+
+  <!-- 3: rank -->
+  <div class="screen" id="s2">
+    <div class="eyebrow">Vaihe 3 / 4 · sinun listasi</div>
+    <h1>Aseta oma järjestys</h1>
+    <p class="lede">Tämä on sinun versiosi — siihen kaverisi tuloksia verrataan, kunnes kansaa on tarpeeksi.</p>
+    <div class="board" id="board">
+      <div class="tier tb-S"><div class="tlabel">S</div><div class="slot" data-tier="S"></div></div>
+      <div class="tier tb-A"><div class="tlabel">A</div><div class="slot" data-tier="A"></div></div>
+      <div class="tier tb-B"><div class="tlabel">B</div><div class="slot" data-tier="B"></div></div>
+      <div class="tier tb-C"><div class="tlabel">C</div><div class="slot" data-tier="C"></div></div>
+      <div class="tier tb-D"><div class="tlabel">D</div><div class="slot" data-tier="D"></div></div>
+      <div class="tier tb-F"><div class="tlabel">F</div><div class="slot" data-tier="F"></div></div>
+    </div>
+    <div class="tray"><h4><span>Raahattavat</span><span id="rankLeft"></span></h4><div class="slot" data-tier="pool" id="pool"></div></div>
+    <div class="nav">
+      <button class="btn ghost flexg" id="backRank">←</button>
+      <button class="btn solid" id="toDone" disabled>Julkaise haaste →</button>
+    </div>
+  </div>
+
+  <!-- 4: done -->
+  <div class="screen" id="s3">
+    <div class="eyebrow">Valmis 🎉</div>
+    <h1>Haasteesi on pystyssä</h1>
+    <div class="donecard">
+      <p class="big" id="doneTitle">—</p>
+      <p style="margin:0;color:#cbb6ef;font-weight:700;font-size:13px">Jaa tämä kaverille: hän täyttää listan sokkona ja näkee heti, kuinka samaa mieltä olette.</p>
+      <div class="linkrow">
+        <input id="linkField" readonly>
+        <button class="copybtn" id="copyLink">Kopioi</button>
+      </div>
+    </div>
+    <div class="note" id="mechNote"></div>
+    <div class="nav" style="margin-top:14px">
+      <button class="btn ghost" id="previewBtn">Kokeile itse 🎯</button>
+      <button class="btn pinkbtn" id="shareBtn">Jaa kuvana 📸</button>
+    </div>
+    <div class="nav" style="position:static;margin-top:10px"><button class="btn ghost" id="newList">Tee uusi lista</button></div>
+  </div>
+</div>
+
+<!-- preview play result -->
+<div class="scrim" id="scrim"><div class="sheet" id="sheet"></div></div>
+
+<!-- preview play overlay -->
+<div class="scrim" id="playScrim" style="align-items:stretch"><div class="sheet" id="playSheet" style="border-radius:0;max-height:100vh;transform:none;animation:none"></div></div>
+
+<!-- share overlay -->
+<div class="shareScrim" id="shareWrap">
+  <div id="cardHolder"></div>
+  <div class="share-actions">
+    <button class="btn ghost" id="closeShare">Sulje</button>
+    <button class="btn solid" id="saveImg">Tallenna kuva 📸</button>
+  </div>
+  <div id="shareToast"></div>
+</div>
+
+<script>
+const TIERS=['S','A','B','C','D','F'];
+const SCORE={S:6,A:5,B:4,C:3,D:2,F:1};
+const EMOJIS='😀 😂 😍 😎 🤔 🥶 🔥 💀 💅 ✨ ⭐ 🏆 👑 🎮 🎵 🎧 📱 💻 🍕 🍔 🍟 🌮 🍣 🍩 🍫 🍺 ☕ 🐶 🐱 🦊 🐼 🦄 ⚽ 🏀 🎸 🚗 ✈️ 🏝️ 🌙 ❤️'.split(' ');
+const EXAMPLES=['Parhaat suomiräpparit','Pizzatäytteet','Lempi-Pokémonit','Suomalaiset somevaikuttajat','Karkit lapsuudesta','Festarit'];
+const BADWORDS=['vittu','perkele','huora','homo','neekeri','retard','nigger','faggot']; // minimal demo filter
+
+let st={title:'',items:[],rank:{}}; // creator
+let pending=''; // pending emoji
+let itc=0;
+
+const $=id=>document.getElementById(id);
+function clean(s){return (s||'').toLowerCase();}
+function hasBad(s){const l=clean(s);return BADWORDS.some(w=>l.includes(w));}
+
+/* ---------- screen nav ---------- */
+function show(n){
+  for(let i=0;i<4;i++){$('s'+i).classList.toggle('on',i===n);
+    const dot=document.querySelector('.step[data-s="'+i+'"]');
+    dot.classList.toggle('on',i===n);dot.classList.toggle('done',i<n);}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- step 1: name ---------- */
+$('examples').innerHTML=EXAMPLES.map(e=>`<button class="ex">${e}</button>`).join('');
+$('examples').querySelectorAll('.ex').forEach(b=>b.onclick=()=>{$('titleInput').value=b.textContent;onTitle();});
+function onTitle(){
+  const v=$('titleInput').value.trim();st.title=v;
+  const bad=hasBad(v);
+  $('titleWarn').textContent=bad?'Otsikossa on sana, joka ei käy julkaisuun.':'';
+  $('toItems').disabled = v.length<2 || bad;
+}
+$('titleInput').addEventListener('input',onTitle);
+$('toItems').onclick=()=>{$('s1title').textContent=st.title;renderItems();show(1);};
+
+/* ---------- step 2: items ---------- */
+$('palette').innerHTML='<button class="pe none">ei emojia</button>'+EMOJIS.map(e=>`<button class="pe">${e}</button>`).join('');
+$('palette').querySelectorAll('.pe').forEach(b=>b.onclick=()=>{
+  pending = b.classList.contains('none')?'':b.textContent;
+  $('emojiBtn').textContent = pending || '😀';
+  $('palette').classList.remove('show');
+});
+$('emojiBtn').onclick=()=>$('palette').classList.toggle('show');
+$('itemInput').addEventListener('input',()=>{$('addBtn').disabled=$('itemInput').value.trim().length<1||st.items.length>=12;});
+$('itemInput').addEventListener('keydown',e=>{if(e.key==='Enter')addItem();});
+$('addBtn').onclick=addItem;
+function addItem(){
+  const v=$('itemInput').value.trim();if(!v||st.items.length>=12)return;
+  st.items.push({id:'it'+(itc++),e:pending,n:v});
+  $('itemInput').value='';pending='';$('emojiBtn').textContent='😀';$('addBtn').disabled=true;
+  renderItems();$('itemInput').focus();
+}
+function fallback(it){return it.e?`<span class="e">${it.e}</span>`:`<span class="badge">${it.n[0].toUpperCase()}</span>`;}
+function renderItems(){
+  $('itemList').innerHTML=st.items.map(it=>`<div class="ichip">${fallback(it)}${it.n}<span class="x" data-id="${it.id}">×</span></div>`).join('');
+  $('itemList').querySelectorAll('.x').forEach(x=>x.onclick=()=>{st.items=st.items.filter(i=>i.id!==x.dataset.id);renderItems();});
+  $('itemCount').textContent=`${st.items.length} / 12 kohdetta`;
+  const bad=st.items.some(i=>hasBad(i.n));
+  $('itemWarn').textContent=bad?'Yksi kohteista sisältää sanan, joka ei käy julkaisuun.':'';
+  $('toRank').disabled = st.items.length<4 || bad;
+  $('addBtn').disabled = $('itemInput').value.trim().length<1 || st.items.length>=12;
+}
+$('backItems').onclick=()=>show(0);
+$('toRank').onclick=()=>{st.rank={};st.items.forEach(i=>st.rank[i.id]=null);ctx={items:st.items,state:st.rank,onChange:rankChanged};renderBoard();show(2);};
+
+/* ---------- shared drag board ---------- */
+let ctx=null,drag=null;
+function chip(it){
+  const c=document.createElement('div');c.className='chip';c.dataset.id=it.id;
+  c.innerHTML=`${it.e?`<span class="e">${it.e}</span>`:`<span class="badge">${it.n[0].toUpperCase()}</span>`}<span>${it.n}</span>`;
+  attach(c,it);return c;
+}
+function renderBoard(){
+  const board=document.querySelector('#s2 .board, #playSheet .board');
+  // route to whichever board is active via ctx.host
+  const host=ctx.host||document;
+  host.querySelectorAll('.slot[data-tier]').forEach(s=>{if(s.dataset.tier!=='pool')s.innerHTML='';});
+  const pool=host.querySelector('.slot[data-tier="pool"]');if(pool)pool.innerHTML='';
+  ctx.items.forEach(it=>{
+    const w=ctx.state[it.id];
+    const tgt = w? host.querySelector(`.slot[data-tier="${w}"]`) : pool;
+    if(tgt)tgt.appendChild(chip(it));
+  });
+  ctx.onChange&&ctx.onChange();
+}
+function attach(c,it){
+  c.addEventListener('pointerdown',e=>{
+    if(drag)return;e.preventDefault();
+    const r=c.getBoundingClientRect();const g=c.cloneNode(true);g.classList.add('ghost');
+    g.style.width=r.width+'px';g.style.height=r.height+'px';g.style.left=r.left+'px';g.style.top=r.top+'px';
+    document.body.appendChild(g);c.classList.add('dragging');
+    drag={c,it,g,dx:e.clientX-r.left,dy:e.clientY-r.top,over:null};mv(e);c.setPointerCapture(e.pointerId);
+  });
+  c.addEventListener('pointermove',e=>{if(drag)mv(e);});
+  c.addEventListener('pointerup',()=>{if(drag)dp();});
+  c.addEventListener('pointercancel',()=>{if(drag)end(false);});
+}
+function mv(e){
+  drag.g.style.left=(e.clientX-drag.dx)+'px';drag.g.style.top=(e.clientY-drag.dy)+'px';
+  drag.g.style.display='none';const el=document.elementFromPoint(e.clientX,e.clientY);drag.g.style.display='';
+  const slot=el&&el.closest('.slot');const te=el&&el.closest('.tier');
+  document.querySelectorAll('.tier.over').forEach(t=>t.classList.remove('over'));
+  drag.over=slot?slot.dataset.tier:null;
+  if(te&&drag.over&&drag.over!=='pool')te.classList.add('over');
+}
+function dp(){document.querySelectorAll('.tier.over').forEach(t=>t.classList.remove('over'));
+  if(drag.over)ctx.state[drag.it.id]=drag.over==='pool'?null:drag.over;end(true);}
+function end(placed){drag.g.remove();const id=drag.it.id;drag=null;renderBoard();
+  if(placed){const m=(ctx.host||document).querySelector(`.chip[data-id="${id}"]`);if(m&&ctx.state[id])m.classList.add('placed');}}
+
+function rankChanged(){
+  const left=st.items.filter(i=>!st.rank[i.id]).length;
+  $('rankLeft').textContent=left?`${left} jäljellä`:'valmis ✓';
+  $('toDone').disabled=left>0;
+}
+$('backRank').onclick=()=>show(1);
+$('toDone').onclick=()=>{publish();show(3);};
+
+/* ---------- step 4: publish ---------- */
+function encode(){
+  const payload={t:st.title,i:st.items.map(x=>[x.e,x.n]),r:st.items.map(x=>st.rank[x.id])};
+  try{return btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/=+$/,'');}catch(_){return 'demo';}
+}
+function publish(){
+  $('doneTitle').textContent=st.title;
+  $('linkField').value='maku.testi/h/'+encode().slice(0,28);
+  $('mechNote').innerHTML='<b>Miten haaste toimii:</b> kaverisi vertaavat tulostaan sinun listaasi. Kun lista kerää 50 rankkausta, vertailu vaihtuu automaattisesti kansan keskiarvoon. Lista on aluksi vain linkillä jaettava — se nousee julkiseen selailuun vasta jos se kerää suosiota.';
+  saveList();
+}
+$('copyLink').onclick=()=>{navigator.clipboard?.writeText($('linkField').value);$('copyLink').textContent='Kopioitu ✓';setTimeout(()=>$('copyLink').textContent='Kopioi',1500);};
+$('newList').onclick=()=>{st={title:'',items:[],rank:{}};pending='';$('titleInput').value='';renderItems();onTitle();show(0);loadSaved();};
+
+/* ---------- preview play (compare to creator) ---------- */
+$('previewBtn').onclick=()=>{
+  const pstate={};st.items.forEach(i=>pstate[i.id]=null);
+  $('playSheet').innerHTML=`
+    <div style="max-width:520px;margin:0 auto">
+      <div class="eyebrow" style="margin-top:4px">Esikatselu · pelaat omaa haastettasi</div>
+      <h1 style="font-size:26px">${st.title}</h1>
+      <p class="lede">Täytä sokkona, niin näet kuinka samaa mieltä olet listan tekijän (sinun) kanssa.</p>
+      <div class="board">
+        ${TIERS.map(t=>`<div class="tier tb-${t}"><div class="tlabel">${t}</div><div class="slot" data-tier="${t}"></div></div>`).join('')}
+      </div>
+      <div class="tray"><h4><span>Raahattavat</span><span id="pvLeft"></span></h4><div class="slot" data-tier="pool"></div></div>
+      <div class="nav">
+        <button class="btn ghost flexg" id="pvClose">←</button>
+        <button class="btn solid" id="pvReveal" disabled>Paljasta tulos ✨</button>
+      </div>
+    </div>`;
+  $('playScrim').classList.add('show');
+  ctx={items:st.items,state:pstate,host:$('playSheet'),onChange:()=>{
+    const left=st.items.filter(i=>!pstate[i.id]).length;
+    $('pvLeft').textContent=left?`${left} jäljellä`:'valmis ✓';$('pvReveal').disabled=left>0;}};
+  renderBoard();
+  $('pvClose').onclick=()=>$('playScrim').classList.remove('show');
+  $('pvReveal').onclick=()=>{$('playScrim').classList.remove('show');revealVsCreator(pstate);};
+};
+function bxcls(t){return t==='F'?'bx bf':'bx';}
+function bxstyle(t){const m={S:'--S',A:'--A',B:'--B',C:'--C',D:'--D',F:'--F'};return `style="background:var(${m[t]})"`;}
+function revealVsCreator(pstate){
+  let total=0;const diffs=[];
+  st.items.forEach(it=>{
+    const mine=SCORE[pstate[it.id]], cr=SCORE[st.rank[it.id]];const d=Math.abs(mine-cr);
+    total+=d;diffs.push({it,mine:pstate[it.id],cr:st.rank[it.id],d});
+  });
+  const dev=Math.round(total/st.items.length/5*100);
+  const agree=Math.max(0,100-dev);
+  const verdict = agree>=85?'Käytännössä sama maku 🤝':agree>=60?'Pääosin samoilla linjoilla':agree>=40?'Erimielisyyttä riittää':'Täysin eri planeetalta 🌶️';
+  diffs.sort((a,b)=>b.d-a.d);const top=diffs.filter(d=>d.d>=1).slice(0,4);
+  $('sheet').innerHTML=`
+    <div class="rcard">
+      <div class="tag">${st.title}</div>
+      <div class="rbig">${agree}<small> %</small></div>
+      <div class="rcap">samaa mieltä kuin listan tekijä</div>
+    </div>
+    <p class="rverdict">${verdict}</p>
+    <div class="diffs">
+      ${top.length?`<div style="font-weight:800;font-size:12.5px;color:#9a8ab0;margin:8px 0 2px">Suurimmat erot tekijän listaan</div>`:''}
+      ${top.map(d=>`<div class="drow"><span class="e">${d.it.e||'•'}</span><span class="n">${d.it.n}</span>
+        <div style="text-align:center"><div class="${bxcls(d.mine)}" ${bxstyle(d.mine)}>${d.mine}</div><div class="cap">sinä</div></div>
+        <span class="arr">vs</span>
+        <div style="text-align:center"><div class="${bxcls(d.cr)}" ${bxstyle(d.cr)}>${d.cr}</div><div class="cap">tekijä</div></div></div>`).join('')}
+    </div>
+    <div class="nav" style="position:static;margin-top:18px"><button class="btn solid" id="rClose">Selvä!</button></div>`;
+  $('scrim').classList.add('show');
+  $('rClose').onclick=()=>$('scrim').classList.remove('show');
+}
+
+/* ---------- share image ---------- */
+function shareCardHTML(){
+  const items=st.items.map(it=>`<div class="sc-it"><span>${it.e||'•'}</span>${it.n}</div>`).join('');
+  return `<div id="sharecard" class="sharecard">
+    <div class="sc-top"><span class="sc-brand">maku<i>.</i>testi</span><span class="sc-pill">✏️ Haaste</span></div>
+    <div class="sc-title">${st.title}</div>
+    <div class="sc-sub">Miten sinä rankkaisit nämä? Täytä ja vertaa minun listaani 👇</div>
+    <div class="sc-items">${items}</div>
+    <div class="sc-foot">täytä & vertaa · maku.testi</div>
+  </div>`;
+}
+function shareToast(m){const t=$('shareToast');t.textContent=m;setTimeout(()=>{if(t.textContent===m)t.textContent='';},2200);}
+$('shareBtn').onclick=()=>{$('cardHolder').innerHTML=shareCardHTML();$('shareWrap').classList.add('show');};
+$('closeShare').onclick=()=>$('shareWrap').classList.remove('show');
+$('saveImg').onclick=async()=>{
+  const el=$('sharecard');if(!el||typeof html2canvas==='undefined'){shareToast('Ota kuvakaappaus kortista 📸');return;}
+  shareToast('Tehdään kuvaa…');
+  try{const canvas=await html2canvas(el,{backgroundColor:null,scale:2,useCORS:true});
+    canvas.toBlob(async blob=>{if(!blob){shareToast('Ota kuvakaappaus kortista 📸');return;}
+      const file=new File([blob],'haaste.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});shareToast('');return;}catch(_){}}
+      const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='haaste.png';a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),3000);shareToast('Kuva tallennettu ✓');},'image/png');
+  }catch(_){shareToast('Ota kuvakaappaus kortista 📸');}
+};
+
+/* ---------- persistence ---------- */
+async function saveList(){
+  try{
+    const id='ugc'+Date.now();
+    await window.storage.set('ugc:list:'+id,JSON.stringify(st));
+    let idx=[];try{const r=await window.storage.get('ugc:index');if(r&&r.value)idx=JSON.parse(r.value);}catch(_){}
+    idx.unshift({id,title:st.title});await window.storage.set('ugc:index',JSON.stringify(idx.slice(0,8)));
+  }catch(_){}
+}
+async function loadSaved(){
+  try{
+    const r=await window.storage.get('ugc:index');if(!r||!r.value){return;}
+    const idx=JSON.parse(r.value);if(!idx.length)return;
+    $('savedWrap').style.display='block';
+    $('savedList').innerHTML=idx.map(x=>`<div class="scard" data-id="${x.id}"><span class="t">${x.title}</span><span class="go">esikatsele →</span></div>`).join('');
+    $('savedList').querySelectorAll('.scard').forEach(c=>c.onclick=async()=>{
+      try{const rr=await window.storage.get('ugc:list:'+c.dataset.id);if(rr&&rr.value){st=JSON.parse(rr.value);
+        $('doneTitle').textContent=st.title;$('linkField').value='maku.testi/h/'+encode().slice(0,28);
+        $('mechNote').innerHTML='<b>Tallennettu haaste.</b> Kokeile sitä itse tai jaa kuvana.';show(3);}}catch(_){}
+    });
+  }catch(_){}
+}
+
+onTitle();renderItems();loadSaved();
+</script>

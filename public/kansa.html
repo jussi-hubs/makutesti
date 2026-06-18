@@ -9,13 +9,13 @@
 <style>
   :root{
     --grape:#221038;--grape2:#2e1450;--ink:#1a0b2e;--paper:#fffdfb;--cream:#fff7ef;
-    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;
+    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;--F:#6e6479;
     --pink:#ff5d8f;--agree:#5fd36b;--mid:#ffd23d;--split:#ff3b6b;
     font-family:'Nunito',system-ui,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
-  body{background:radial-gradient(120% 80% at 50% -10%,#3a1a64 0%,var(--grape) 55%,var(--ink) 100%);
+  body{background:radial-gradient(130% 60% at 50% -6%,#3a1a64 0%,#221038 50%,#150a24 100%);
     color:var(--cream);min-height:100vh;padding:16px 14px 40px;overflow-x:hidden;touch-action:manipulation}
   .wrap{max-width:520px;margin:0 auto}
 
@@ -33,8 +33,12 @@
   .cat.on{background:var(--pink);border-color:var(--pink);color:#fff}
   .cat:active{transform:scale(.96)}
 
-  h1{font-family:'Fredoka';font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.02;margin:6px 0 0}
-  .meta{font-size:13px;color:#b09ad0;font-weight:800;margin:7px 0 16px}
+  .list-eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:900;
+    color:var(--pink);margin:6px 0 4px}
+  h1{font-family:'Fredoka';font-weight:700;font-size:clamp(26px,7vw,34px);line-height:1.02;margin:0}
+  .controversy-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--agree),var(--mid),var(--split));
+    margin:10px 0 4px}
+  .meta{font-size:13px;color:#b09ad0;font-weight:800;margin:6px 0 16px}
   .meta b{color:#fff}
 
   .awards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
@@ -80,9 +84,20 @@
   .bar .pc{width:34px;text-align:right;font-weight:800;font-size:11px;color:#6b5b86}
   .f-S{background:var(--S)}.f-A{background:var(--A)}.f-B{background:var(--B)}.f-C{background:var(--C)}.f-D{background:var(--D)}.f-F{background:#6e6479}
 
+  /* mascot */
+  .makis{display:inline-block}
+  .makis .mouth-neutral{display:none}
+  .makis.neutral .mouth-happy{display:none}
+  .makis.neutral .mouth-neutral{display:block}
+  @keyframes makis-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .makis.float{animation:makis-float 3s ease-in-out infinite}
+  .empty-state{text-align:center;padding:40px 16px}
+  .empty-state p{color:#9a86bc;font-weight:800;font-size:14px;margin:12px 0 0}
+  @media(prefers-reduced-motion:reduce){.makis.float{animation:none}}
+
   .ctas{display:flex;gap:10px;position:sticky;bottom:10px;margin-top:8px}
   .btn{flex:1;border:0;border-radius:16px;padding:15px;font-family:'Fredoka';font-weight:600;font-size:15.5px;cursor:pointer}
-  .btn.solid{background:linear-gradient(180deg,#ffe27a,var(--B));color:#2a0f12;box-shadow:0 5px 0 #c79400}
+  .btn.solid{background:#ffd23d;color:#2a0f12;box-shadow:0 4px 0 #c9a221}
   .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.18)}
   .btn:active{transform:translateY(3px)}
 
@@ -102,6 +117,8 @@
   .sc-slot{flex:1;display:flex;flex-wrap:wrap;gap:4px;align-content:center;background:rgba(255,255,255,.06);border-radius:7px;padding:4px}
   .sc-chip{display:flex;align-items:center;gap:4px;background:#fffdfb;color:#2a1140;border-radius:6px;padding:3px 6px 3px 5px;font-weight:800;font-size:9.5px}
   .sc-chip span{font-size:13px}
+  .cl-S.sc-lbl{background:var(--S)}.cl-A.sc-lbl{background:var(--A)}.cl-B.sc-lbl{background:var(--B)}
+  .cl-C.sc-lbl{background:var(--C)}.cl-D.sc-lbl{background:var(--D)}.cl-F.sc-lbl{background:#6e6479;color:#fff}
   .sc-foot{text-align:center;margin-top:11px;font-weight:800;font-size:11px;color:#9a86c0}
   .share-actions{display:flex;gap:10px;width:330px}.share-actions .btn{flex:1}
   #shareToast{color:#fff;font-weight:800;font-size:12.5px;height:16px}
@@ -133,6 +150,20 @@
 
 <script type="module">
 import { fetchLists, fetchAggregate, TIERS, SCORE, divPct, divColor, tierOf, cScore, pc } from '/js/api.js';
+
+const MAKIS = `<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+  <ellipse cx="100" cy="198" rx="50" ry="8" fill="#1a0b2e" opacity="0.22"/>
+  <path d="M100 20 C150 20 176 56 176 104 C176 150 146 190 100 190 C54 190 24 150 24 104 C24 56 50 20 100 20 Z" fill="#7c4dff" stroke="#1a0b2e" stroke-width="6"/>
+  <path d="M64 52 C84 38 108 38 120 48 C104 50 84 60 70 80 C62 70 60 60 64 52 Z" fill="#9a72ff" opacity="0.6"/>
+  <circle cx="58" cy="120" r="10" fill="#ff5d8f" opacity="0.55"/>
+  <circle cx="142" cy="120" r="10" fill="#ff5d8f" opacity="0.55"/>
+  <circle cx="78" cy="96" r="13" fill="#1a0b2e"/>
+  <circle cx="122" cy="96" r="13" fill="#1a0b2e"/>
+  <circle cx="82.5" cy="91" r="4.2" fill="#fffdfb"/>
+  <circle cx="126.5" cy="91" r="4.2" fill="#fffdfb"/>
+  <path class="mouth-happy" d="M80 124 C91 140 109 140 120 124" fill="none" stroke="#1a0b2e" stroke-width="6" stroke-linecap="round"/>
+  <path class="mouth-neutral" d="M84 128 L116 128" fill="none" stroke="#1a0b2e" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
 
 const params = new URLSearchParams(location.search);
 let allLists = [];
@@ -182,10 +213,9 @@ async function loadAndRender(listId) {
 }
 
 function analyze(agg, meta) {
-  // agg.items = [{emoji, name}] in display order, from aggregate endpoint
   const itemDefs = agg.items || Object.keys(agg.per_item || {}).map(name => ({emoji: '', name}));
   return itemDefs.map(({emoji, name}, i) => {
-    const counts = agg.per_item?.[name] || {S:0,A:0,B:0,C:0,D:0};
+    const counts = agg.per_item?.[name] || {S:0,A:0,B:0,C:0,D:0,F:0};
     const mu = cScore(counts);
     const d = divPct(counts);
     return {i, e: emoji, name, counts, mu, tier: tierOf(mu), div: d};
@@ -197,7 +227,11 @@ function render() {
   const meta = currentMeta;
   const A = analysisCache;
   if (!A || !A.length) {
-    document.getElementById('mainArea').innerHTML = '<div class="loading">Ei dataa vielä. Ole ekojen joukossa 🚀</div>';
+    document.getElementById('mainArea').innerHTML = `
+      <div class="empty-state">
+        <div class="makis neutral float" style="width:100px;margin:0 auto">${MAKIS}</div>
+        <p>Ei dataa vielä — ole ekojen joukossa 🚀</p>
+      </div>`;
     return;
   }
 
@@ -222,11 +256,13 @@ function render() {
   }).join('');
 
   document.getElementById('mainArea').innerHTML = `
+    <div class="list-eyebrow">Kansanäänestys</div>
     <h1>${meta.title} ${meta.emoji || ''}</h1>
+    <div class="controversy-bar"></div>
     <div class="meta"><b>${n > 0 ? n.toLocaleString('fi-FI') : 'Siemennetty'}</b> ${n > 0 ? 'ihmistä on rankannut tämän' : 'data — oikeat äänet kasvavat päälle'}</div>
     <div class="awards" id="awards">
       ${awardCard('Kansansuosikki','🏆', top, `${pc(top.counts,'S')} % laittoi S-riviin`)}
-      ${awardCard('Inhokki','💀', bot, `${pc(bot.counts,'D')} % laittoi D-riviin`)}
+      ${awardCard('Inhokki','💀', bot, `${pc(bot.counts,'F')||pc(bot.counts,'D')} % laittoi alas`)}
       ${awardCard('Kiistellyin','⚔️', split, `kiistanalaisuus ${split.div} %`)}
       ${awardCard('Yksimielisin','🤝', agree, `${Math.max(...TIERS.map(t => pc(agree.counts,t)))} % samalle riville`)}
     </div>

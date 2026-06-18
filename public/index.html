@@ -8,13 +8,13 @@
 <style>
   :root{
     --grape:#221038;--grape2:#2e1450;--ink:#1a0b2e;--paper:#fffdfb;--cream:#fff7ef;
-    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;
+    --S:#ff3b6b;--A:#ff8a3d;--B:#ffd23d;--C:#5fd36b;--D:#46b6ff;--F:#6e6479;
     --pink:#ff5d8f;--agree:#5fd36b;--mid:#ffd23d;--split:#ff3b6b;
     font-family:'Nunito',system-ui,sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
-  body{background:radial-gradient(120% 70% at 50% -8%,#3a1a64 0%,var(--grape) 52%,var(--ink) 100%);
+  body{background:radial-gradient(130% 60% at 50% -6%,#3a1a64 0%,#221038 50%,#150a24 100%);
     color:var(--cream);min-height:100vh;padding:16px 0 96px;overflow-x:hidden;touch-action:manipulation}
   .wrap{max-width:520px;margin:0 auto;padding:0 14px}
 
@@ -27,17 +27,17 @@
 
   /* hero */
   .hero{border-radius:22px;padding:20px 18px;margin-bottom:24px;position:relative;overflow:hidden;
-    background:linear-gradient(155deg,#43205f,#23123c);border:1.5px solid rgba(255,255,255,.1)}
-  .hero .stripe{position:absolute;top:0;left:0;right:0;height:6px;display:flex}
+    background:linear-gradient(160deg,#34195c,#241046);border:1.5px solid rgba(255,255,255,.1)}
+  .hero .stripe{position:absolute;top:0;left:0;right:0;height:5px;display:flex}
   .hero .stripe i{flex:1}
-  .hero .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--pink);margin:6px 0 8px}
+  .hero .eyebrow{font-size:10px;letter-spacing:.15em;text-transform:uppercase;font-weight:900;color:var(--pink);margin:8px 0 10px}
   .hero h1{font-family:'Fredoka';font-weight:700;font-size:clamp(28px,8vw,38px);line-height:1;margin:0}
   .hero .sub{font-size:13.5px;color:#d9c9ef;font-weight:700;margin:9px 0 4px}
   .hero .stat{font-size:12.5px;color:#b09ad0;font-weight:800;margin-bottom:16px}
   .hero .stat b{color:#fff}
   .play{width:100%;border:0;border-radius:15px;padding:15px;font-family:'Fredoka';font-weight:700;font-size:18px;color:#2a0f12;
-    background:linear-gradient(180deg,#ffe27a,var(--B));box-shadow:0 5px 0 #c79400;cursor:pointer}
-  .play:active{transform:translateY(3px);box-shadow:0 2px 0 #c79400}
+    background:#ffd23d;box-shadow:0 4px 0 #c9a221;cursor:pointer}
+  .play:active{transform:translateY(3px);box-shadow:0 1px 0 #c9a221}
 
   /* rails */
   .rail{margin-bottom:22px}
@@ -45,12 +45,14 @@
   .scroller{display:flex;gap:10px;overflow-x:auto;padding:2px 14px 6px;margin:0 -14px;scrollbar-width:none}
   .scroller::-webkit-scrollbar{display:none}
   .card{flex:0 0 148px;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:16px;
-    padding:13px;cursor:pointer;transition:transform .1s,border-color .15s}
+    padding:13px;cursor:pointer;transition:transform .1s,border-color .15s;overflow:hidden}
   .card:active{transform:scale(.97)}
   .card .emo{font-size:30px;line-height:1}
   .card .ttl{font-family:'Fredoka';font-weight:600;font-size:14.5px;margin:9px 0 3px;line-height:1.1}
   .card .meta{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#b09ad0;font-weight:800}
   .mdot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 8px}
+  .card-stripe{height:4px;background:linear-gradient(90deg,var(--S),var(--A),var(--B),var(--C),var(--D),var(--F));
+    border-radius:0 0 4px 4px;margin:10px -13px -13px}
 
   /* selaa */
   .themes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
@@ -59,12 +61,14 @@
   .theme.on{background:var(--pink);border-color:var(--pink);color:#fff}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .gridcard{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.09);border-radius:16px;
-    padding:13px;cursor:pointer;transition:transform .1s}
+    padding:13px;cursor:pointer;transition:transform .1s;overflow:hidden}
   .gridcard:active{transform:scale(.97)}
   .gridcard.active-list{border-color:var(--pink)}
   .gridcard .emo{font-size:28px;line-height:1}
   .gridcard .ttl{font-family:'Fredoka';font-weight:600;font-size:14px;margin:8px 0 3px;line-height:1.1}
   .gridcard .sub{font-size:11.5px;color:#b09ad0;font-weight:800}
+  .gridcard-stripe{height:4px;background:linear-gradient(90deg,var(--S),var(--A),var(--B),var(--C),var(--D),var(--F));
+    border-radius:0 0 4px 4px;margin:10px -13px -13px}
   .active-badge{display:inline-block;background:var(--pink);color:#fff;font-size:10px;font-weight:800;
     border-radius:6px;padding:2px 6px;margin-bottom:4px;letter-spacing:.04em}
 
@@ -78,6 +82,16 @@
     border-radius:13px;padding:12px 13px;margin-bottom:8px;cursor:pointer}
   .listrow .e{font-size:22px}.listrow .t{flex:1;font-weight:800;font-size:14px}
   .listrow .go{color:#cbb6ef;font-weight:900}
+
+  /* mascot */
+  .makis{display:inline-block}
+  .makis .mouth-neutral{display:none}
+  .makis.neutral .mouth-happy{display:none}
+  .makis.neutral .mouth-neutral{display:block}
+  @keyframes makis-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .makis.float{animation:makis-float 3s ease-in-out infinite}
+  .empty-state{text-align:center;padding:32px 16px}
+  .empty-state p{color:#9a86bc;font-weight:800;font-size:14px;margin:12px 0 0}
 
   /* panel */
   .panel{display:none}.panel.on{display:block;animation:fade .25s ease}
@@ -136,8 +150,21 @@
 <script type="module">
 import { fetchActiveList, fetchLists, fetchProfile, divPct, divColor } from '/js/api.js';
 
+const MAKIS = `<svg viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:100%">
+  <ellipse cx="100" cy="198" rx="50" ry="8" fill="#1a0b2e" opacity="0.22"/>
+  <path d="M100 20 C150 20 176 56 176 104 C176 150 146 190 100 190 C54 190 24 150 24 104 C24 56 50 20 100 20 Z" fill="#7c4dff" stroke="#1a0b2e" stroke-width="6"/>
+  <path d="M64 52 C84 38 108 38 120 48 C104 50 84 60 70 80 C62 70 60 60 64 52 Z" fill="#9a72ff" opacity="0.6"/>
+  <circle cx="58" cy="120" r="10" fill="#ff5d8f" opacity="0.55"/>
+  <circle cx="142" cy="120" r="10" fill="#ff5d8f" opacity="0.55"/>
+  <circle cx="78" cy="96" r="13" fill="#1a0b2e"/>
+  <circle cx="122" cy="96" r="13" fill="#1a0b2e"/>
+  <circle cx="82.5" cy="91" r="4.2" fill="#fffdfb"/>
+  <circle cx="126.5" cy="91" r="4.2" fill="#fffdfb"/>
+  <path class="mouth-happy" d="M80 124 C91 140 109 140 120 124" fill="none" stroke="#1a0b2e" stroke-width="6" stroke-linecap="round"/>
+  <path class="mouth-neutral" d="M84 128 L116 128" fill="none" stroke="#1a0b2e" stroke-width="5" stroke-linecap="round"/>
+</svg>`;
+
 const THEMES_LIST = ['Kaikki','Ruoka','Some','Koulu','Arki','Musa'];
-// Map list id to theme category for filter
 const THEME_MAP = {
   karkit:'Ruoka',pika:'Ruoka',energia:'Ruoka',kahvi:'Ruoka',
   some:'Some',emojit:'Some',
@@ -150,13 +177,12 @@ let allLists = [];
 let activeListId = null;
 let currentTheme = 'Kaikki';
 
-function dotColor(div) { return divColor(div); }
-
 function listCard(l) {
   return `<div class="card" onclick="location.href='/pelaa.html?listId=${l.id}'">
     <div class="emo">${l.emoji}</div>
     <div class="ttl">${l.title}</div>
-    <div class="meta"><span class="mdot" style="background:${dotColor(50)}"></span>${l.itemCount} kohdetta</div>
+    <div class="meta"><span class="mdot" style="background:#5fd36b"></span>${l.itemCount} kohdetta</div>
+    <div class="card-stripe"></div>
   </div>`;
 }
 
@@ -165,13 +191,12 @@ async function init() {
   allLists = listsData.lists;
   activeListId = activeData.id;
 
-  // Hero
   document.getElementById('heroArea').innerHTML = `
     <div class="hero">
       <div class="stripe">
         <i style="background:var(--S)"></i><i style="background:var(--A)"></i>
         <i style="background:var(--B)"></i><i style="background:var(--C)"></i>
-        <i style="background:var(--D)"></i>
+        <i style="background:var(--D)"></i><i style="background:var(--F)"></i>
       </div>
       <div class="eyebrow">Tämän viikon virallinen</div>
       <h1>${activeData.title} ${activeData.emoji || ''}</h1>
@@ -180,16 +205,13 @@ async function init() {
       <button class="play" onclick="location.href='/pelaa.html?listId=${activeData.id}'">Pelaa nyt →</button>
     </div>`;
 
-  // Rails — sort by seeded divisiveness and item count as proxy
   const shuffled = [...allLists].filter(l => l.id !== activeListId);
-  // Use itemCount as rough proxy for "hot" (all seeded, no real div data here)
   document.getElementById('railHot').innerHTML = shuffled.slice(0,7).map(listCard).join('');
   document.getElementById('railTop').innerHTML = [...shuffled].reverse().slice(0,7).map(listCard).join('');
 
   renderThemes();
   renderBrowse();
 
-  // Streak
   try {
     const p = await fetchProfile();
     if (p.streak > 0) {
@@ -218,11 +240,11 @@ function renderBrowse() {
       <div class="emo">${l.emoji}</div>
       <div class="ttl">${l.title}</div>
       <div class="sub">${l.itemCount} kohdetta</div>
+      <div class="gridcard-stripe"></div>
     </div>`
   ).join('') || '<div style="grid-column:1/3;color:#8c7aa8;font-weight:800;padding:14px 2px">Ei listoja tässä kategoriassa.</div>';
 }
 
-// Profile tab
 async function loadProfile() {
   try {
     const p = await fetchProfile();
@@ -230,7 +252,11 @@ async function loadProfile() {
     const played = (p.played || []);
     document.getElementById('minaPlayed').textContent = played.length;
     if (played.length === 0) {
-      document.getElementById('minaHistory').innerHTML = '<div class="loading">Et ole vielä pelannut yhtäkään listaa.</div>';
+      document.getElementById('minaHistory').innerHTML = `
+        <div class="empty-state">
+          <div class="makis neutral float" style="width:100px;margin:0 auto">${MAKIS}</div>
+          <p>Et ole vielä pelannut yhtäkään listaa.</p>
+        </div>`;
       return;
     }
     const playedIds = played.map(k => k.split(':')[0]);
@@ -246,7 +272,6 @@ async function loadProfile() {
   }
 }
 
-// Nav
 document.querySelectorAll('.nav button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.nav button').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
